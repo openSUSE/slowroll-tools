@@ -145,3 +145,10 @@ cache/ring0:
 
 cache/factory-i586-binaries:
 	osc ls -vb --arch i586 openSUSE:Factory > $@
+
+# the fast replacement for `osc api`, see cmd/obsapi/README.md
+tools/obsapi: cmd/obsapi/main.go
+	go build -o $@ ./cmd/obsapi
+
+test1:
+	go test ./cmd/obsapi

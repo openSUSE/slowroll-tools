@@ -34,3 +34,5 @@ was not submitted along with them.
 `$sloreleasing` and puts them back into `out/pending/` to be retried once the missing
 dependency has landed. `INSTALLCHECK=off` skips the check. Packages that should never
 be withheld go into `in/installcheck-exceptions`.
+
+`tools/obsapi` is a fast replacement for `osc api`, see [cmd/obsapi/README.md](cmd/obsapi/README.md).
