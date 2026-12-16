@@ -11,15 +11,11 @@ fi
 
 pkglist=`osc ls openSUSE:Factory`
 mkdir -p buildinfo
+make -s tools/obsapi || exit 1
+tools/obsapi /source/openSUSE:Factory/_meta >/dev/null || exit 1 # check the login
 cd buildinfo
-n=0
+# a file only appears once it has arrived completely
 for p in $pkglist ; do
-  if ! [ -e $p ] ; then # fetch only once
-    osc api /build/openSUSE:Factory/standard/x86_64/$p/_buildinfo > $p &
-    #sleep 0.2
-    let n++
-    if [ $(expr $n % 3) == 0 ] ; then
-      wait
-    fi
-  fi
-done
+  [ -s $p ] || echo "/build/openSUSE:Factory/standard/x86_64/$p/_buildinfo $p" # fetch only once
+done | ../tools/obsapi batch -P 3 ||
+  echo "XX some buildinfo could not be fetched - run $0 again to retry just those" >&2

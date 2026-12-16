@@ -1,6 +1,6 @@
 DATE=$(shell date -I)
 install:
-	zypper -n in wget perl-JSON-XS perl-XML-Bare jq gnu_parallel time libsolv-tools zstd
+	zypper -n in wget perl-JSON-XS perl-XML-Bare jq gnu_parallel time libsolv-tools zstd go
 
 daily: fetch select
 fetch:
