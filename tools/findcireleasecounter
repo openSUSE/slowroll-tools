@@ -8,7 +8,19 @@ if [ -z "$pkg" ] ; then
     exit 1
 fi
 
-binarypkg=$(osc r -r standard -a x86_64 "$prj" "$pkg" | perl -ne 'm/\s+x86_64\s+(\S+)\s+succeeded/ and print "$1" and exit 0') # for _multibuild
+# python osc costs 0.2s to start
+obsapi=$(dirname "$0")/obsapi
+api()
+{
+    [ -x "$obsapi" ] && "$obsapi" "$1" || osc api "$1"
+}
+
+# what `osc r -r standard -a x86_64` asks, and the first flavor it would show
+# as succeeded - it shows none as such while the repository is broken
+qpkg=$(echo "$pkg" | sed 's/+/%2B/g')
+binarypkg=$(api "/build/$prj/_result?package=$qpkg&multibuild=1&locallink=1&repository=standard&arch=x86_64" |
+    perl -ne '$broken = m/ code="broken"/ if m/<result /;
+              m/<status package="([^"]+)" code="succeeded"/ and !$broken and print "$1" and exit 0') # for _multibuild
 [ -z "$binarypkg" ] && binarypkg=$pkg
-osc api "/build/$prj/standard/x86_64/$binarypkg/_history?limit=4" | tac | perl -ne 'if(m/srcmd5="$ENV{rev}.*bcnt="(\d+)"/) { $b=$1-1; m/versrel="[^" ]*-(\d+)"/ and print "$1.$b" ; exit 0 }'
+api "/build/$prj/standard/x86_64/$binarypkg/_history?limit=4" | tac | perl -ne 'if(m/srcmd5="$ENV{rev}.*bcnt="(\d+)"/) { $b=$1-1; m/versrel="[^" ]*-(\d+)"/ and print "$1.$b" ; exit 0 }'
 

@@ -3,6 +3,7 @@
 `osc api` spends about 0.2 s of CPU starting python for every call, which adds up
 over the thousands of calls a run makes. `tools/obsapi` is a small Go client for
 the same REST API. Build it once with `make tools/obsapi`.
+`tools/findcireleasecounter` falls back to `osc api` when it is missing or fails.
 
     tools/obsapi /build/$slou/_result                 # like osc api
     tools/obsapi -X POST "/source/$slobuild?cmd=set_flag&flag=build&status=disable"
