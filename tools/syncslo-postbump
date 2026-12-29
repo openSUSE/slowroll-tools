@@ -43,6 +43,10 @@ if ! grep -q "^$xpkg$" in/dont-delete in/i586bitbuilddeps1 in/kmps ; then
 fi
 
 latest=$(tools/followlink $xpkg)
+if [ -z "$latest" ] ; then
+    echo "XX $pkg: cannot resolve what $prj/$xpkg links to - not touching it"
+    exit 8
+fi
 if [ "$pkg" != "$latest" ] ; then
     #grep -q "^$xpkg$" in/dont-delete in/kmps && exit 0
     grep -q "^$xpkg$" in/dont-delete2 in/kmps && exit 0
