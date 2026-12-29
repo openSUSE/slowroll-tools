@@ -4,7 +4,7 @@
 #dry=echo
 : ${apiurl:=https://api.opensuse.org}
 : ${accelerate:=0}
-: ${verbose:=-s}
+: ${verbose:=-sS}
 curl="curl $verbose -n --cookie $HOME/.local/state/osc/cookiejarcurl --cookie-jar $HOME/.local/state/osc/cookiejarcurl"
 if [[ $accelerate = 1 ]] ; then
     sed -i -e 's,TRUE\t/\tTRUE,TRUE\t/\tFALSE,' $HOME/.local/state/osc/cookiejarcurl
