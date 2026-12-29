@@ -21,6 +21,12 @@ our $submitted = 0;
 our %exceptions;
 our $slobuild=$ENV{slobuild};
 our $builddisabled = 0;
+END { # also after die
+    if($builddisabled) {
+        local $?;
+        system(qw{osc api -X POST}, "/source/$slobuild?cmd=remove_flag&flag=build");
+    }
+}
 for my $t ("major", "minor", "never", "immediate", "nopatchlevel") {
     $exceptions{$t} = load_list_map "in/$t-update-exceptions";
 }
@@ -204,9 +210,6 @@ foreach my $pkg (sort keys (%{$versionclass})) {
     diag "Diff for $pkg: $diff\n----";
     diag "submit $pkg $rev now after $delay s delay";
     submit($pkg, $rev);
-}
-if($builddisabled) {
-    system(qw{osc api -X POST}, "/source/$slobuild?cmd=remove_flag&flag=build");
 }
 print "Submitted: $submitted\n";
 print "Total pending: ";
