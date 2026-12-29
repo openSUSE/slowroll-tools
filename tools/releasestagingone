@@ -68,7 +68,7 @@ fi
     src=openSUSE:Factory
   fi
   echo "XX releasing $src $pkg"
-  $dry tools/releasemulti "$src" "$sloreleasing" "$pkg"
+  $dry tools/releasemulti "$src" "$sloreleasing" "$pkg" || exit 15 # keep it pending
 
   # candidate set for tools/installcheckrelease - the binaries are still here,
   # so this costs no extra download. x86_64+noarch only: the i586 ones fetched
