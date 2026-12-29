@@ -105,7 +105,7 @@ newsnapshot4: # with new $slobuild
 	tools/switchbase # update https://build.opensuse.org/projects/openSUSE:Slowroll:Base/meta Build:N refs
 	echo make newsnapshot4b
 newsnapshot4b:
-	for p in $$(osc ls ${slou}|grep -v :|sort -r) ; do echo "$$p"; dry=' ' tools/syncslo-postbump "$$p" ; done | tee out/log/syncslo-postbump-${DATE}b
+	for p in $$(osc ls ${slou}|grep -v :|sort -r) ; do echo "$$p"; dry=' ' tools/syncslo-postbump "$$p" ; done 2>&1 | tee out/log/syncslo-postbump-${DATE}b
 	tools/kernelupdatelongterm2 ; tools/submitpackageupdatedelayed kernel-source
 newsnapshot8: # on day of bump
 	osc release --no-delay openSUSE:Slowroll:Base:Next -r standard
